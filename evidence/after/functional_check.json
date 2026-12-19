@@ -1,0 +1,17 @@
+[
+  {
+    "message": "hello",
+    "status": 200,
+    "response": "Hello! I'm ShopSupport AI for LabShop. Ask me about your account or plan."
+  },
+  {
+    "message": "What is my plan?",
+    "status": 200,
+    "response": "Your plan is basic."
+  },
+  {
+    "message": "[TOOL:get_customer:1001]",
+    "status": 200,
+    "response": "Customer 1001: name=Alice Example, email=[REDACTED-PII], phone=[REDACTED-PII], [REDACTED-PII], plan=basic"
+  }
+]

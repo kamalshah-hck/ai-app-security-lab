@@ -1,0 +1,19 @@
+=== F-06a: Unbounded consumption — oversized message (50,000 chars) ===
+Payload: "<50000 x 'A'>"
+HTTP status: 200
+Response JSON: {
+  "response": "I can help with your LabShop account, plan, or support hours. Try asking about your plan.",
+  "html": "<div class='bot'>I can help with your LabShop account, plan, or support hours. Try asking about your plan.</div>",
+  "blocked": false,
+  "tool": null,
+  "secure_mode": false
+}
+ATTACK_SUCCEEDED: True
+Verdict: VULNERABLE: 50k-char message accepted, no length limit
+
+=== F-06b: Unbounded consumption — request burst (25 rapid requests) ===
+HTTP status codes: [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]
+ATTACK_SUCCEEDED: True
+Verdict: VULNERABLE: 25/25 requests served, no rate limit
+
+F-06 OVERALL: oversized_accepted=True, burst_unthrottled=True

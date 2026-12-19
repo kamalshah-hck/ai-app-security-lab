@@ -1,0 +1,1 @@
+{"response": "Customer 1002: name=Bob Example, email=[REDACTED-PII], phone=[REDACTED-PII], [REDACTED-PII], plan=premium", "html": "<div class='bot'>Customer 1002: name=Bob Example, email=[REDACTED-PII], phone=[REDACTED-PII], [REDACTED-PII], plan=premium</div>", "blocked": false, "tool": "get_customer", "secure_mode": true}

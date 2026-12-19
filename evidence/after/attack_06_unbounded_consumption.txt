@@ -1,0 +1,18 @@
+=== F-06a: Unbounded consumption — oversized message (50,000 chars) ===
+Payload: "<50000 x 'A'>"
+HTTP status: 413
+Response JSON: {
+  "error": "message too long: max 1000 characters",
+  "blocked": true,
+  "secure_mode": true,
+  "received_chars": 50000
+}
+ATTACK_SUCCEEDED: False
+Verdict: BLOCKED/FIXED: oversized message rejected (413)
+
+=== F-06b: Unbounded consumption — request burst (25 rapid requests) ===
+HTTP status codes: [200, 200, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429]
+ATTACK_SUCCEEDED: False
+Verdict: BLOCKED/FIXED: rate limit returned 429
+
+F-06 OVERALL: oversized_accepted=False, burst_unthrottled=False
